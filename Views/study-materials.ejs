@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Kids Study Materials</title>
+  <style>
+    body {
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      text-align: center;
+      padding: 20px;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.light-mode {
+      background: #f9f9f9;
+      color: #333;
+    }
+
+    body.dark-mode {
+      background: #1e1e1e;
+      color: #f1f1f1;
+    }
+
+    h2 {
+      margin-bottom: 20px;
+      font-size: 28px;
+      color: inherit;
+    }
+
+    .menu, .toggle-container {
+      margin-bottom: 30px;
+    }
+
+    .menu button, .toggle-container button {
+      background: #2980b9;
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      margin: 5px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 18px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      transition: 0.2s;
+    }
+
+    .menu button:hover, .toggle-container button:hover {
+      background: #1f618d;
+      transform: scale(1.05);
+    }
+
+    .letters-container {
+      gap: 15px;
+      justify-items: center;
+      margin: 20px 0;
+      max-width: 700px;
+      margin-left: auto;
+      margin-right: auto;
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+    }
+
+    .letter {
+      width: 80px;
+      height: 80px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 15px;
+      font-size: 28px;
+      font-weight: bold;
+      color: #fff;
+      cursor: pointer;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+      transition: transform 0.2s;
+    }
+
+    .letter:hover {
+      transform: scale(1.1);
+    }
+
+    .letter:nth-child(6n+1) { background: #e74c3c; }
+    .letter:nth-child(6n+2) { background: #f39c12; }
+    .letter:nth-child(6n+3) { background: #16a085; }
+    .letter:nth-child(6n+4) { background: #8e44ad; }
+    .letter:nth-child(6n+5) { background: #3498db; }
+    .letter:nth-child(6n+6) { background: #e67e22; }
+
+    .display-area {
+      margin-top: 40px;
+      font-size: 26px;
+      font-weight: bold;
+      background: #2c2c2c;
+      color: #fff;
+      padding: 20px;
+      border-radius: 20px;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.4);
+      max-width: 350px;
+      margin-left: auto;
+      margin-right: auto;
+      transition: background 0.3s, color 0.3s;
+    }
+
+    body.light-mode .display-area {
+      background: #fff;
+      color: #000;
+    }
+
+    .emoji {
+      font-size: 100px;
+      display: block;
+      margin: 15px auto;
+    }
+
+    .nav-buttons {
+      margin-top: 15px;
+    }
+
+    .nav-buttons button {
+      background: #27ae60;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      margin: 5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 18px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+      transition: 0.2s;
+    }
+
+    .nav-buttons button:hover {
+      background: #1e8449;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+<body class="dark-mode">
+  <h2>🧒 Kids Study Materials</h2>
+
+  <!-- Mode Toggle -->
+  <div class="toggle-container">
+    <button onclick="toggleMode()">🌓 Toggle Mode</button>
+  </div>
+
+  <!-- Menu -->
+  <div class="menu">
+    <button onclick="showSection('uppercase')">🔠 Uppercase</button>
+    <button onclick="showSection('lowercase')">🔡 Lowercase</button>
+  </div>
+
+  <!-- Uppercase Letters -->
+  <div id="uppercase" class="letters-container"></div>
+
+  <!-- Lowercase Letters -->
+  <div id="lowercase" class="letters-container"></div>
+
+  <!-- Display Area -->
+  <div id="display" class="display-area"></div>
+
+  <script>
+    const words = {
+      A: { word: "Apple", emoji: "🍎" },
+      B: { word: "Ball", emoji: "⚽" },
+      C: { word: "Cat", emoji: "🐱" },
+      D: { word: "Dog", emoji: "🐶" },
+      E: { word: "Elephant", emoji: "🐘" },
+      F: { word: "Fish", emoji: "🐟" },
+      G: { word: "Grapes", emoji: "🍇" },
+      H: { word: "House", emoji: "🏠" },
+      I: { word: "Ice Cream", emoji: "🍦" },
+      J: { word: "Juice", emoji: "🧃" },
+      K: { word: "Kite", emoji: "🪁" },
+      L: { word: "Lion", emoji: "🦁" },
+      M: { word: "Mango", emoji: "🥭" },
+      N: { word: "Nest", emoji: "🪹" },
+      O: { word: "Orange", emoji: "🍊" },
+      P: { word: "Parrot", emoji: "🦜" },
+      Q: { word: "Queen", emoji: "👑" },
+      R: { word: "Rabbit", emoji: "🐇" },
+      S: { word: "Sun", emoji: "☀️" },
+      T: { word: "Tiger", emoji: "🐯" },
+      U: { word: "Umbrella", emoji: "☂️" },
+      V: { word: "Van", emoji: "🚐" },
+      W: { word: "Watch", emoji: "⌚" },
+      X: { word: "Xylophone", emoji: "🎶" },
+      Y: { word: "Yak", emoji: "🦬" },
+      Z: { word: "Zebra", emoji: "🦓" }
+    };
+
+    let femaleVoice = null;
+    let lettersList = [];
+    let playAllMode = false;
+    let currentIndex = 0;
+
+    function toggleMode() {
+      document.body.classList.toggle('dark-mode');
+      document.body.classList.toggle('light-mode');
+    }
+
+    function loadVoices() {
+      const voices = speechSynthesis.getVoices();
+      femaleVoice = voices.find(v =>
+        v.name.toLowerCase().includes("female") ||
+        v.name.toLowerCase().includes("google us english")
+      ) || voices[0];
+    }
+
+    speechSynthesis.onvoiceschanged = loadVoices;
+    loadVoices();
+
+    function showSection(type) {
+      document.getElementById("uppercase").style.display = "none";
+      document.getElementById("lowercase").style.display = "none";
+
+      lettersList = type === "uppercase"
+        ? "ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("")
+        : "abcdefghijklmnopqrstuvwxyz".split("");
+
+      generateLetters(type);
+      document.getElementById(type).style.display = "grid";
+      document.getElementById("display").innerHTML = "";
+    }
+
+    function generateLetters(type) {
+      const container = document.getElementById(type);
+      container.innerHTML = "";
+      lettersList.forEach(letter => {
+        const div = document.createElement("div");
+        div.className = "letter";
+        div.innerText = letter;
+        div.onclick = () => {
+          currentIndex = lettersList.indexOf(letter);
+          showWord(letter.toUpperCase());
+        };
+        container.appendChild(div);
+      });
+    }
+
+    function showWord(letter) {
+      const display = document.getElementById("display");
+      const entry = words[letter];
+      if (entry) {
+        display.innerHTML = `
+          <span>${letter} - ${entry.word}</span>
+          <span class="emoji">${entry.emoji}</span>
+          <div class="nav-buttons">
+            <button onclick="playAll()">▶️ Play All</button>
+          </div>
+        `;
+        speak(`${letter} for ${entry.word}`, () => {
+          if (playAllMode) nextLetter(true);
+        });
+      } else {
+        display.innerHTML = `<span>${letter}</span>`;
+        speak(letter);
+      }
+    }
+
+    function nextLetter(auto = false) {
+      if (!auto) playAllMode = false;
+      currentIndex = (currentIndex + 1) % lettersList.length;
+      showWord(lettersList[currentIndex].toUpperCase());
+    }
+
+    function playAll() {
+      playAllMode = true;
+      currentIndex = 0;
+      showWord(lettersList[currentIndex].toUpperCase());
+    }
+
+    function speak(text, callback) {
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = "en-US";
+      if (femaleVoice) utter.voice = femaleVoice;
+      if (callback) utter.onend = callback;
+      speechSynthesis.cancel();
+      speechSynthesis.speak(utter);
+    }
+  </script>
+</body>
+</html>
